@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viaje de la sangre y los riñones</title>
+<style>
+:root{--navy:#17324d;--blue:#2878b8;--red:#d95362;--teal:#188b83;--pale:#eef6fb;--gold:#e8b44c}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#203044;line-height:1.55}
+header{background:linear-gradient(120deg,#17324d,#2878b8);color:white;padding:34px 18px;text-align:center}
+header h1{margin:0 0 8px;font-size:clamp(1.7rem,4vw,2.5rem)}header p{margin:4px auto;max-width:760px}
+main{max-width:1050px;margin:22px auto;padding:0 14px}.intro,.panel,.quiz{background:white;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 4px 18px #1a355012}
+h2{color:var(--navy);margin-top:0}h3{color:#245a80}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+button{border:0;border-radius:10px;padding:11px 15px;background:#dcebf5;color:#17324d;font-weight:bold;cursor:pointer}
+button:hover,button:focus{outline:3px solid #e8b44c;background:#c8e1f1}
+button.active{background:var(--navy);color:white}
+.stage{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.step{border:1px solid #d7e3ec;border-radius:12px;padding:14px;background:#fbfdff}
+.step strong{display:block;color:#245a80;margin-bottom:5px}
+.note{background:#eef8f5;border-left:5px solid var(--teal);padding:12px 14px;border-radius:8px}
+.warning{background:#fff7e8;border-left:5px solid var(--gold);padding:12px 14px;border-radius:8px}
+.hidden{display:none}.route{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:12px 0}
+.node{padding:9px 12px;border-radius:9px;color:white;font-weight:bold;background:var(--blue);text-align:center}
+.node.red{background:var(--red)}.node.teal{background:var(--teal)}.arrow{font-size:1.4rem;color:#64788b}
+label{font-weight:bold;display:block;margin:10px 0 5px}select{padding:10px;border:1px solid #b8cbd9;border-radius:8px;max-width:100%;font-size:1rem}
+#feedback{margin-top:12px;padding:12px;border-radius:8px;background:#eef6fb;min-height:48px}
+footer{text-align:center;color:#627386;padding:25px}
+@media(max-width:520px){.panel,.intro,.quiz{padding:15px}.route{justify-content:center}}
+</style>
+</head>
+<body>
+<header>
+<h1>Viaje de la sangre y los riñones</h1>
+<p>Simulación interactiva de la circulación total y del sistema excretor</p>
+<p><strong>Biología · 2.º de Bachillerato</strong></p>
+</header>
+<main>
+<section class="intro">
+<h2>¿Qué aprenderás?</h2>
+<p>Explora cómo la sangre circula por el cuerpo, cómo los riñones filtran parte del plasma sanguíneo y cómo ambos sistemas colaboran para conservar el equilibrio interno del organismo (homeostasis).</p>
+<div class="note"><strong>Instrucciones:</strong> selecciona cada sección y pulsa los botones para avanzar. Después prueba los escenarios y responde el reto final.</div>
+</section>
+
+<section class="panel">
+<h2>1. Circulación total: el recorrido de la sangre</h2>
+<p>La circulación humana es doble y cerrada. Es doble porque la sangre pasa por el corazón dos veces en un recorrido completo; es cerrada porque circula dentro de vasos sanguíneos.</p>
+<div class="tabs">
+<button class="active" data-tab="pulmonar">Circulación pulmonar</button>
+<button data-tab="sistemica">Circulación sistémica</button>
+</div>
+<div id="pulmonar" class="tabcontent">
+<h3>Del corazón a los pulmones y de regreso</h3>
+<div class="route"><span class="node red">Ventrículo derecho</span><span class="arrow">→</span><span class="node">Arterias pulmonares</span><span class="arrow">→</span><span class="node teal">Pulmones</span><span class="arrow">→</span><span class="node">Venas pulmonares</span><span class="arrow">→</span><span class="node red">Aurícula izquierda</span></div>
+<p>El ventrículo derecho impulsa sangre con poco oxígeno hacia los pulmones. En los capilares que rodean los alvéolos ocurre el intercambio gaseoso: la sangre libera dióxido de carbono y recibe oxígeno. Luego regresa al corazón por las venas pulmonares.</p>
+</div>
+<div id="sistemica" class="tabcontent hidden">
+<h3>Del corazón al cuerpo y de regreso</h3>
+<div class="route"><span class="node red">Ventrículo izquierdo</span><span class="arrow">→</span><span class="node">Aorta y arterias</span><span class="arrow">→</span><span class="node teal">Capilares del cuerpo</span><span class="arrow">→</span><span class="node">Venas cavas</span><span class="arrow">→</span><span class="node red">Aurícula derecha</span></div>
+<p>El ventrículo izquierdo envía sangre rica en oxígeno y nutrientes a los tejidos. En los capilares se intercambian sustancias con las células. La sangre con menos oxígeno vuelve al corazón por las venas cavas.</p>
+</div>
+<h3>¿Qué ocurre con el flujo sanguíneo?</h3>
+<div class="stage">
+<div class="step"><strong>Flujo</strong>Es el volumen de sangre que pasa por un punto del vaso en un tiempo determinado.</div>
+<div class="step"><strong>Presión</strong>Es la fuerza que ejerce la sangre sobre las paredes de los vasos.</div>
+<div class="step"><strong>Resistencia</strong>Es la oposición al paso de la sangre. Depende, entre otros factores, del diámetro del vaso y de la viscosidad sanguínea.</div>
+</div>
+<label for="scenario">Prueba un escenario:</label>
+<select id="scenario">
+<option value="">Selecciona una situación</option>
+<option value="dilate">El vaso sanguíneo se dilata</option>
+<option value="narrow">El vaso sanguíneo se estrecha</option>
+<option value="pump">El corazón impulsa menos sangre</option>
+</select>
+<div id="scenarioResult" class="note" aria-live="polite">Aquí aparecerá la explicación del escenario.</div>
+</section>
+
+<section class="panel">
+<h2>2. Sistema excretor: filtración y transporte</h2>
+<p>Los riñones reciben sangre por las arterias renales. En sus nefronas se filtra el plasma y se recuperan, mediante reabsorción, agua y sustancias útiles. Otras sustancias pueden pasar desde la sangre al túbulo por secreción. El líquido que queda se convierte en orina.</p>
+<div class="route"><span class="node">Arteria renal</span><span class="arrow">→</span><span class="node teal">Nefrona</span><span class="arrow">→</span><span class="node">Filtración</span><span class="arrow">→</span><span class="node">Reabsorción y secreción</span><span class="arrow">→</span><span class="node red">Orina</span></div>
+<div class="stage">
+<div class="step"><strong>1. Filtración glomerular</strong>La presión de la sangre permite que agua y moléculas pequeñas pasen desde los capilares del glomérulo a la cápsula de Bowman. Normalmente, las células sanguíneas y la mayor parte de las proteínas permanecen en la sangre.</div>
+<div class="step"><strong>2. Reabsorción tubular</strong>El organismo recupera hacia los capilares agua y sustancias que necesita, como glucosa, aminoácidos e iones, según las necesidades del cuerpo.</div>
+<div class="step"><strong>3. Secreción tubular</strong>Algunas sustancias, como ciertos iones y productos de desecho, pasan desde la sangre al túbulo renal para ayudar a regular la composición del organismo.</div>
+<div class="step"><strong>4. Excreción</strong>La orina pasa por los conductos colectores, uréteres, vejiga y uretra para salir del cuerpo.</div>
+</div>
+<h3>Ruta de la orina</h3>
+<div class="route"><span class="node teal">Riñones</span><span class="arrow">→</span><span class="node">Uréteres</span><span class="arrow">→</span><span class="node">Vejiga</span><span class="arrow">→</span><span class="node red">Uretra</span></div>
+<div class="warning"><strong>Importante:</strong> los riñones no “limpian toda la sangre de una sola vez”. La sangre circula continuamente y pasa repetidamente por los riñones, donde se regula su composición.</div>
+</section>
+
+<section class="panel">
+<h2>3. ¿Cómo trabajan juntos los dos sistemas?</h2>
+<p>El aparato circulatorio transporta hacia los riñones los productos de desecho del metabolismo y también lleva oxígeno. El sistema excretor filtra la sangre, elimina desechos y regula el agua, las sales minerales y el equilibrio ácido-base. La sangre que sale de los riñones continúa circulando con una composición regulada.</p>
+<div class="stage">
+<div class="step"><strong>Circulatorio</strong>Transporta oxígeno, nutrientes, hormonas y desechos mediante la sangre.</div>
+<div class="step"><strong>Excretor</strong>Filtra el plasma, recupera sustancias necesarias y elimina desechos en la orina.</div>
+<div class="step"><strong>Resultado</strong>Contribuyen a mantener la homeostasis: condiciones internas relativamente estables.</div>
+</div>
+</section>
+
+<section class="quiz">
+<h2>4. Reto de comprobación</h2>
+<p>Elige la respuesta correcta en cada pregunta y pulsa “Comprobar”.</p>
+<div id="questions"></div>
+<button id="check">Comprobar respuestas</button>
+<div id="feedback" aria-live="polite">Tu resultado aparecerá aquí.</div>
+</section>
+</main>
+<footer>Proyecto de cierre de año · Biología · Simulación educativa</footer>
+<script>
+document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('[data-tab]').forEach(b=>b.classList.remove('active'));
+ document.querySelectorAll('.tabcontent').forEach(c=>c.classList.add('hidden'));
+ btn.classList.add('active');document.getElementById(btn.dataset.tab).classList.remove('hidden');
+}));
+const scenarios={
+dilate:'Al dilatarse un vaso, su diámetro aumenta y la resistencia al flujo suele disminuir. En condiciones comparables, esto puede facilitar el paso de sangre. La respuesta real también depende de la presión y de la regulación del organismo.',
+narrow:'Al estrecharse un vaso, su diámetro disminuye y la resistencia aumenta. Esto puede reducir el flujo hacia los tejidos si la presión no compensa el cambio.',
+pump:'Si el corazón impulsa menos sangre, puede disminuir el gasto cardíaco y llegar menos sangre por minuto a los órganos. El organismo activa mecanismos de regulación para intentar mantener el aporte.'
+};
+document.getElementById('scenario').addEventListener('change',e=>{
+ document.getElementById('scenarioResult').textContent=scenarios[e.target.value]||'Aquí aparecerá la explicación del escenario.';
+});
+const qs=[
+{q:'¿Por qué se dice que la circulación humana es doble?',a:['Porque la sangre pasa dos veces por el corazón en un recorrido completo.','Porque existen dos corazones.','Porque la sangre circula fuera de los vasos.'],c:0,why:'Se distinguen la circulación pulmonar y la sistémica.'},
+{q:'¿Dónde ocurre el intercambio de gases con el aire?',a:['En los uréteres.','En los capilares que rodean los alvéolos pulmonares.','En la vejiga.'],c:1,why:'En los pulmones, la sangre recibe oxígeno y libera dióxido de carbono.'},
+{q:'¿Qué sucede durante la filtración glomerular?',a:['La sangre completa se convierte en orina.','Agua y moléculas pequeñas pasan del glomérulo a la cápsula de Bowman.','La vejiga absorbe glucosa.'],c:1,why:'Las células sanguíneas y la mayor parte de las proteínas normalmente permanecen en la sangre.'},
+{q:'¿Qué proceso devuelve agua y sustancias útiles a la sangre?',a:['Reabsorción tubular.','Ventilación pulmonar.','Coagulación.'],c:0,why:'La reabsorción recupera sustancias desde el túbulo renal hacia los capilares.'},
+{q:'¿Cuál es la relación principal entre los dos sistemas?',a:['El circulatorio transporta desechos a los riñones y el excretor regula la sangre.','El excretor bombea sangre al cuerpo.','No tienen relación.'],c:0,why:'Ambos colaboran para mantener la homeostasis.'}
+];
+const qbox=document.getElementById('questions');
+qs.forEach((q,i)=>{
+ const div=document.createElement('div');div.className='step';
+ const p=document.createElement('p');p.innerHTML='<strong>'+(i+1)+'. '+q.q+'</strong>';div.appendChild(p);
+ q.a.forEach((a,j)=>{const lab=document.createElement('label');lab.style.fontWeight='normal';const inp=document.createElement('input');inp.type='radio';inp.name='q'+i;inp.value=j;lab.appendChild(inp);lab.append(' '+a);div.appendChild(lab)});
+ qbox.appendChild(div);
+});
+document.getElementById('check').addEventListener('click',()=>{
+ let score=0,answered=0,details=[];
+ qs.forEach((q,i)=>{const s=document.querySelector('input[name="q'+i+'"]:checked');if(s){answered++;if(+s.value===q.c)score++;details.push((i+1)+'. '+(+s.value===q.c?'Correcto. ':'Revisa. ')+q.why)}});
+ document.getElementById('feedback').innerHTML='<strong>Resultado: '+score+' de '+qs.length+'</strong> · Respondidas: '+answered+' de '+qs.length+'<br>'+details.join('<br>');
+});
+</script>
+</body></html>
